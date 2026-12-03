@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FibrePulse CX</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>FibrePulse CX</h1>
+    <span class="muted">ONT light diagnosis, routing, replies and ticket notes</span>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="case-card">
+      <h2>1. ONT lights</h2>
+      <p class="hint">Ask the customer what each light is doing. If unsure, choose "Can't tell".</p>
+      <div class="led-grid">
+        <label>Power
+          <select class="led-select" id="led-power" data-light="power"></select>
+        </label>
+        <label>PON
+          <select class="led-select" id="led-pon" data-light="pon"></select>
+        </label>
+        <label>LOS
+          <select class="led-select" id="led-los" data-light="los"></select>
+        </label>
+        <label>LAN
+          <select class="led-select" id="led-lan" data-light="lan"></select>
+        </label>
+      </div>
+
+      <h2>2. Customer and line</h2>
+      <div class="field-grid">
+        <label>ISP
+          <select id="isp"></select>
+        </label>
+        <label>Customers affected (same street or area)
+          <input type="number" id="affected" min="0" max="100000" value="1">
+        </label>
+      </div>
+      <fieldset class="mood">
+        <legend>Customer mood</legend>
+        <label><input type="radio" name="mood" value="calm" checked> Calm</label>
+        <label><input type="radio" name="mood" value="frustrated"> Frustrated</label>
+        <label><input type="radio" name="mood" value="wfh"> Working from home, affected</label>
+      </fieldset>
+
+      <h2>3. Details for the note</h2>
+      <div class="field-grid">
+        <label>Customer name <input type="text" id="customer-name" maxlength="120"></label>
+        <label>Suburb <input type="text" id="suburb" maxlength="120"></label>
+        <label>ONT serial <input type="text" id="ont-serial" maxlength="60"></label>
+        <label>Ticket reference <input type="text" id="ticket-ref" maxlength="60"></label>
+        <label>Your name <input type="text" id="agent-name" maxlength="80"></label>
+      </div>
+
+      <div class="actions">
+        <button id="diagnose-btn" type="button">Diagnose</button>
+      </div>
+      <p class="error" id="error" hidden></p>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="banner" id="stale-banner" hidden>Inputs changed. Click Diagnose to update the reply and routing.</div>
+
+      <section class="card">
+        <div class="diag-head">
+          <span class="sev" id="sev-badge">P?</span>
+          <h2 id="fault"></h2>
+        </div>
+        <dl class="facts">
+          <dt>Route to</dt><dd id="owner"></dd>
+          <dt>Summary</dt><dd id="summary"></dd>
+          <dt>SLA</dt><dd id="sla"></dd>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>Checklist before escalating</h2>
+        <p class="hint">Tick what you completed. The ticket note updates automatically.</p>
+        <ul class="checks" id="checks"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Customer reply</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="phone" type="button">Phone script</button>
+          <button class="tab" data-tab="chat" type="button">Live chat / WhatsApp</button>
+          <button class="tab" data-tab="email" type="button">Email</button>
+        </div>
+        <label class="subject-row" id="subject-row" hidden>Subject
+          <input type="text" id="reply-subject">
+        </label>
+        <textarea id="reply-body" rows="12"></textarea>
+        <div class="actions">
+          <button id="copy-reply" type="button" class="secondary">Copy reply</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Ticket note</h2>
+        <textarea id="note" rows="18" class="mono"></textarea>
+        <div class="actions">
+          <button id="copy-note" type="button" class="secondary">Copy note</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

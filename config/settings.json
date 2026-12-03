@@ -1,0 +1,27 @@
+{
+  "fno": {
+    "name": "Frogfoot",
+    "noc_fault_contact": "TODO: add the Frogfoot NOC fault-logging number or portal link",
+    "fault_log_fields": [
+      "Suburb",
+      "Street address",
+      "ONT serial",
+      "ONT light states",
+      "Fault type",
+      "Customers affected",
+      "Ticket reference"
+    ]
+  },
+  "isps": [
+    {"id": "vox", "name": "Vox"},
+    {"id": "afrihost", "name": "Afrihost"},
+    {"id": "cool_ideas", "name": "Cool Ideas"},
+    {"id": "other", "name": "Other ISP"}
+  ],
+  "sla": {
+    "P1": {"label": "Area outage or several customers affected", "target": "TODO: target hours"},
+    "P2": {"label": "Single line loss of signal", "target": "TODO: target hours"},
+    "P3": {"label": "ONT registration or provisioning fault", "target": "TODO: target hours"},
+    "P4": {"label": "Customer-side or ISP-side guidance", "target": "No fibre SLA, resolve on call"}
+  }
+}
